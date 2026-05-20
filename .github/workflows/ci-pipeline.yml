@@ -38,9 +38,19 @@ jobs:
             htmlcov/
             reports/junit.xml
 
-      # Додайте repository secret SONAR_TOKEN (SonarCloud). Без токена крок не падає весь job.
+      - name: Check SonarCloud token
+        id: sonar
+        run: |
+          if [ -n "${{ secrets.SONAR_TOKEN }}" ]; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::SONAR_TOKEN не задано — крок Sonar пропущено. Додайте secret у Settings → Secrets → Actions."
+          fi
+
       - name: SonarQube / SonarCloud scan
+        if: steps.sonar.outputs.enabled == 'true'
         uses: SonarSource/sonarqube-scan-action@v4.2.1
-        continue-on-error: true
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          SONAR_HOST_URL: https://sonarcloud.io

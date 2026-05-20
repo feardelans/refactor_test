@@ -1,10 +1,10 @@
 # Сервіс управління тренуванням (Python, In-Memory)
 
-> **Перед здачею:** у бейджах нижче замініть `OWNER`, `REPO` та `SONAR_PROJECT_KEY` на свої значення з GitHub і SonarCloud.
+<!-- Бейджі: Sonar — ключ `feardelans_refactor_test` (організація + ключ у SonarCloud). Якщо у тебе інший Project Key — заміни в URL лише параметр project= та id= -->
 
-[![CI](https://github.com/OWNER/REPO/actions/workflows/ci-pipeline.yml/badge.svg)](https://github.com/OWNER/REPO/actions/workflows/ci-pipeline.yml)
-[![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=SONAR_PROJECT_KEY&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=SONAR_PROJECT_KEY)
-![Coverage](https://img.shields.io/badge/coverage-%3E70%25-green)
+[![CI](https://github.com/feardelans/refactor_test/actions/workflows/ci-pipeline.yml/badge.svg?branch=main)](https://github.com/feardelans/refactor_test/actions/workflows/ci-pipeline.yml?query=branch%3Amain)
+[![Quality Gate](https://sonarcloud.io/api/project_badges/measure?project=feardelans_refactor_test&metric=alert_status)](https://sonarcloud.io/summary/new_code?id=feardelans_refactor_test)
+[![Coverage](https://img.shields.io/badge/coverage-%3E70%25-brightgreen)](https://github.com/feardelans/refactor_test)
 
 Облік тренувань, цілей і планів без зовнішньої БД та зовнішніх API. Якість: **SonarQube / SonarCloud**, **pytest-cov** (мінімум **70%** для здачі; локально зазвичай **~90%+** рядків — частина гілок у `utils/formatting.py` залишена для подальших тестів).
 
@@ -31,7 +31,13 @@ pytest --cov=sport_training --cov-report=xml --cov-report=html --junitxml=report
 - `src/sport_training/` — `models`, `services`, `storage`, `utils`
 - `tests/` — **330+** модульних та інтеграційних тестів (орієнтир **200+** виконано)
 - `.cursor/rules/` — правила для ШІ-агентів
-- `.github/workflows/ci-pipeline.yml` — CI: pytest + coverage + **upload-artifact** (ZIP з `coverage.xml`, `htmlcov/`, `reports/junit.xml`). Крок Sonar: після налаштування `SONAR_TOKEN` **рекомендовано прибрати `continue-on-error`**, щоб Quality Gate блокував злиття.
+- `.github/workflows/ci-pipeline.yml` — CI: pytest + coverage + **upload-artifact**. Sonar запускається **лише якщо** в репозиторії є secret **`SONAR_TOKEN`** (SonarCloud → My Account → Security → Generate Token).
+
+### SonarCloud (щоб бейдж Quality Gate був зелений)
+
+1. [sonarcloud.io](https://sonarcloud.io) → імпортуй репозиторій **`feardelans/refactor_test`** (або створи проєкт з ключем **`feardelans_refactor_test`**).
+2. GitHub → **Settings → Secrets and variables → Actions** → **New repository secret**: ім’я `SONAR_TOKEN`, значення — токен з SonarCloud.
+3. Закоміть оновлений `sonar-project.properties` (ключ `feardelans_refactor_test`, організація `feardelans`) і перезапусти workflow.
 
 ## Домен (коротко)
 
